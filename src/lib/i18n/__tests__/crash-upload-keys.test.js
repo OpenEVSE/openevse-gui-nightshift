@@ -69,7 +69,7 @@ describe('crash upload strings', () => {
 
   it('explains the reporter id, then labels it on its own line', () => {
     expect(en.config.terminal.crash.forget_reporter_id).toBe(
-      'Reports sent from this charger are filed under a random reporter ID which cannot be used to identify the charger.')
+      'Reports sent from this station are filed under a random reporter ID which cannot be used to identify the station.')
     expect(en.config.terminal.crash.forget_reporter_id_label).toBe('Current reporter ID:')
   })
 })
