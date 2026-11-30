@@ -415,7 +415,11 @@
       "edit_user_name": "Edit user name",
       "save_name": "Save name",
       "remove_name": "Remove name",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "hardware": "Reader hardware",
+      "hw_reader": "RFID reader",
+      "hw_auto": "Auto-detect",
+      "hw_auto_desc": "Looks for a PN532, then a CLRC663, then an RC522, and uses the first one it finds."
     },
     "vehicle": {
       "source": "Vehicle data source",

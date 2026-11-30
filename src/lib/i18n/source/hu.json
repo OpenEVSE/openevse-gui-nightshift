@@ -415,7 +415,11 @@
       "edit_user_name": "Felhasználónév szerkesztése",
       "save_name": "Név mentése",
       "remove_name": "Név eltávolítása",
-      "cancel": "Mégse"
+      "cancel": "Mégse",
+      "hardware": "Olvasó hardver",
+      "hw_reader": "RFID olvasó",
+      "hw_auto": "Automatikus felismerés",
+      "hw_auto_desc": "Előbb PN532-t, majd CLRC663-at, végül RC522-t keres, és az elsőt használja, amelyet megtalál."
     },
     "vehicle": {
       "source": "Jármű adatforrás",

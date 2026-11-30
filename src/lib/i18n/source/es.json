@@ -415,7 +415,11 @@
       "edit_user_name": "Editar nombre de usuario",
       "save_name": "Guardar nombre",
       "remove_name": "Eliminar nombre",
-      "cancel": "Cancelar"
+      "cancel": "Cancelar",
+      "hardware": "Hardware del lector",
+      "hw_reader": "Lector RFID",
+      "hw_auto": "Detección automática",
+      "hw_auto_desc": "Busca un PN532, luego un CLRC663 y luego un RC522, y usa el primero que encuentra."
     },
     "vehicle": {
       "source": "Fuente de datos del vehículo",

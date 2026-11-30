@@ -144,3 +144,54 @@ describe('RFID page', () => {
     })
   })
 })
+
+describe('RFID reader hardware picker', () => {
+  it('is hidden on single-reader firmware (no rfid_types)', () => {
+    config_store.set({ rfid_enabled: true, rfid_storage: '' })
+    const { queryByText } = render(Rfid)
+    expect(queryByText('config.rfid.hardware')).not.toBeInTheDocument()
+  })
+
+  it('lists auto plus every compiled-in driver', () => {
+    config_store.set({
+      rfid_enabled: true, rfid_storage: '',
+      rfid_types: ['pn532', 'clrc663', 'rc522'], rfid_type: 'auto',
+    })
+    const { getByText, getByRole } = render(Rfid)
+    expect(getByText('config.rfid.hardware')).toBeInTheDocument()
+    const select = getByRole('combobox')
+    const values = [...select.options].map((o) => o.value)
+    expect(values).toEqual(['auto', 'pn532', 'clrc663', 'rc522'])
+    expect(select.value).toBe('auto')
+    expect(getByText('config.rfid.hw_auto_desc')).toBeInTheDocument()
+  })
+
+  it('treats an unknown saved type as auto', () => {
+    config_store.set({
+      rfid_enabled: true, rfid_storage: '',
+      rfid_types: ['pn532', 'clrc663'], rfid_type: 'something_else',
+    })
+    const { getByRole } = render(Rfid)
+    expect(getByRole('combobox').value).toBe('auto')
+  })
+
+  it('saves the chosen reader as rfid_type', async () => {
+    httpAPI.mockResolvedValue({ msg: 'done' })
+    config_store.set({
+      rfid_enabled: true, rfid_storage: '',
+      rfid_types: ['pn532', 'clrc663', 'rc522'], rfid_type: 'auto',
+    })
+    const { getByRole } = render(Rfid)
+    await fireEvent.change(getByRole('combobox'), { target: { value: 'clrc663' } })
+    await vi.waitFor(() => {
+      expect(httpAPI).toHaveBeenCalledWith('POST', '/config', JSON.stringify({ rfid_type: 'clrc663' }))
+    })
+  })
+
+  it('names the detected reader on the status badge', () => {
+    status_store.set({ rfid_input: '', rfid_reader: 1, rfid_reader_type: 'clrc663' })
+    config_store.set({ rfid_enabled: false, rfid_storage: '' })
+    const { getByText } = render(Rfid)
+    expect(getByText('config.rfid.reader_found: CLRC663', { exact: false })).toBeInTheDocument()
+  })
+})
