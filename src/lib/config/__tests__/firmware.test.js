@@ -71,6 +71,16 @@ describe('buildFromFilename', () => {
     expect(buildFromFilename('openevse_wifi_v1 (1).bin')).toBe('openevse_wifi_v1')
     expect(buildFromFilename('openevse_wifi_v1(12).bin')).toBe('openevse_wifi_v1')
   })
+  it("strips a file manager's copy suffix", () => {
+    for (const name of ['openevse_wifi_v1 - Copy.bin', 'openevse_wifi_v1 - Copy (2).bin',
+      'openevse_wifi_v1 copy.bin', 'openevse_wifi_v1 copy 2.bin', 'openevse_wifi_v1 2.bin']) {
+      expect(buildFromFilename(name)).toBe('openevse_wifi_v1')
+    }
+  })
+  it('keeps a build name that only ends like a copy suffix', () => {
+    expect(buildFromFilename('openevse_wifi_v1_copy.bin')).toBe('openevse_wifi_v1_copy')
+    expect(buildFromFilename('openevse_wifi_tft_v1.bin')).toBe('openevse_wifi_tft_v1')
+  })
   it('returns empty for no name', () => {
     expect(buildFromFilename('')).toBe('')
     expect(buildFromFilename(undefined)).toBe('')

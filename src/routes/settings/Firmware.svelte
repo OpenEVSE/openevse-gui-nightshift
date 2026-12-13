@@ -371,7 +371,7 @@
     <p class="mb-2 text-xs text-text-dim">{$_('config.firmware.update_desc')}</p>
     <input
       type="file"
-      accept=".bin,.hex"
+      accept=".bin"
       aria-label={$_('config.firmware.choose_file')}
       onchange={chooseFirmwareFile}
       class="block w-full text-sm text-text-dim file:mr-3 file:rounded-lg file:border-0

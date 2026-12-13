@@ -41,20 +41,29 @@ export function findAsset(release, buildenv) {
   return release.assets.find((a) => a && a.name === name) ?? null
 }
 
+// What a browser or file manager appends to a copy's name.
+const COPY_SUFFIX = /(\s*\(\d+\)|\s+-\s+copy|\s+copy|\s+\d+)$/i
+
 /**
  * The build name a firmware file's name claims, e.g. `openevse_wifi_v1` for
  * `openevse_wifi_v1.bin`. CI names each image after its build environment, so
  * the name is the only marker a manually chosen file carries. Strips any
- * folder path and the copy suffix a browser adds to a repeat download
- * (`openevse_wifi_v1 (1).bin`). Returns '' when there is no name.
+ * folder path and the suffix a browser or file manager adds to a copy
+ * (`openevse_wifi_v1 (1).bin`, `openevse_wifi_v1 - Copy.bin`,
+ * `openevse_wifi_v1 copy.bin`). Returns '' when there is no name.
  */
 export function buildFromFilename(filename) {
   if (!filename) return ''
   const base = String(filename).split(/[\\/]/).pop() ?? ''
-  return base
-    .replace(/\.bin$/i, '')
-    .replace(/\s*\(\d+\)$/, '')
-    .trim()
+  let build = base.replace(/\.bin$/i, '')
+  // Build names hold no spaces, so a spaced suffix is never part of one.
+  // Suffixes stack ("name - Copy (2)", "name copy 2"): strip until none is left.
+  let prev
+  do {
+    prev = build
+    build = build.replace(COPY_SUFFIX, '')
+  } while (build !== prev)
+  return build.trim()
 }
 
 /**

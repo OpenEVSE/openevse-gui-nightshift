@@ -833,7 +833,7 @@
       "gateway": "WiFi gateway firmware",
       "gui": "Web UI",
       "update": "Firmware update",
-      "update_desc": "Upload a .bin or .hex firmware file to update the WiFi gateway.",
+      "update_desc": "Upload a .bin firmware file to update the WiFi gateway.",
       "choose_file": "Choose firmware file",
       "install": "Install firmware",
       "ota_title": "Firmware update",

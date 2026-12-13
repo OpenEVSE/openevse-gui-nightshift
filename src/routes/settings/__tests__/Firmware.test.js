@@ -338,6 +338,11 @@ describe('Firmware page', () => {
       config_store.set({ firmware: '7.1.3', version: 'v5.1.2', buildenv: 'openevse_wifi_v1' })
     })
 
+    it('offers only .bin files: the station has no .hex update path', () => {
+      const utils = render(Firmware)
+      expect(utils.getByLabelText('config.firmware.choose_file').getAttribute('accept')).toBe('.bin')
+    })
+
     it('uploads a matching file straight away, with no warning', async () => {
       const utils = render(Firmware)
       const install = await choose(utils, 'openevse_wifi_v1.bin')
