@@ -71,7 +71,9 @@ export function buildFromFilename(filename) {
  * folder) but are not firmware: they are flashed with esptool at fixed
  * offsets, never through /update.
  */
-const SUPPORT_FILES = new Set(['bootloader', 'partitions', 'ota_data_initial', 'boot_app0'])
+// A release names them per flash layout (`bootloader_16mb.bin`,
+// `partitions_v1_16mb.bin`) and adds a `blank_1MB.bin` filler.
+const SUPPORT_FILE = /^(bootloader|partitions|ota_data_initial|boot_app0|blank)(_.*)?$/i
 
 /**
  * Compare a manually chosen firmware file against the running build.
@@ -85,7 +87,7 @@ const SUPPORT_FILES = new Set(['bootloader', 'partitions', 'ota_data_initial', '
 export function checkFirmwareFile(filename, buildenv) {
   if (!filename) return 'unknown'
   const build = buildFromFilename(filename)
-  if (SUPPORT_FILES.has(build.toLowerCase())) return 'support'
+  if (SUPPORT_FILE.test(build)) return 'support'
   if (!buildenv) return 'unknown'
   return build === buildenv ? 'match' : 'mismatch'
 }

@@ -105,6 +105,11 @@ describe('checkFirmwareFile', () => {
       'boot_app0.bin', 'Partitions (1).bin', 'C:\\fakepath\\bootloader.bin']) {
       expect(checkFirmwareFile(name, 'openevse_wifi_v1')).toBe('support')
     }
+    // A release names them per flash layout: bootloader_16mb.bin and so on.
+    for (const name of ['bootloader_16mb.bin', 'partitions_v1_16mb.bin',
+      'bootloader_s3_lcd.bin', 'partitions_4mb.bin', 'blank_1MB.bin']) {
+      expect(checkFirmwareFile(name, 'openevse_wifi_v1_16mb')).toBe('support')
+    }
     // Even when the device reports no buildenv to compare against.
     expect(checkFirmwareFile('bootloader.bin', '')).toBe('support')
   })
