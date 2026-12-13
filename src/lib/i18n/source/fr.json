@@ -874,7 +874,12 @@
       "install_confirm_no": "Annuler",
       "ota_starting": "Démarrage de la mise à jour — la borne télécharge la version…",
       "ota_retry": "Réessayer",
-      "ota_close": "Fermer"
+      "ota_close": "Fermer",
+      "build_match": "Correspond à la version de cette borne ({build}).",
+      "build_mismatch": "{file} ne correspond pas à la version exécutée par cette borne ({build}.bin). Le matériel (écran, communications, LED, etc.) pourrait ne pas fonctionner comme prévu.",
+      "mismatch_confirm_title": "Installer une version différente ?",
+      "mismatch_confirm_body": "{file} ne correspond pas à la version exécutée par cette borne ({build}.bin). Après la mise à jour, le matériel (écran, communications, LED, etc.) pourrait ne pas fonctionner comme prévu. Voulez-vous vraiment l'installer ?",
+      "mismatch_confirm_yes": "Installer quand même"
     },
     "support": {
       "knowledge_base": "Base de connaissances",

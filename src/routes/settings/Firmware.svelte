@@ -2,8 +2,9 @@
 <script>
   import { _, } from 'svelte-i18n'
   import { onMount } from 'svelte'
-  import { classifyReleases, findAsset, updateAvailable, fetchReleases, sameVersion }
-    from '../../lib/config/firmware.js'
+  import {
+    classifyReleases, findAsset, updateAvailable, fetchReleases, sameVersion, checkFirmwareFile,
+  } from '../../lib/config/firmware.js'
   import { config_store } from '../../lib/stores/config.js'
   import { status_store } from '../../lib/stores/status.js'
   import { serialQueue } from '../../lib/queue.js'
@@ -166,6 +167,29 @@
     confirmReset = false
     const res = await serialQueue.add(() => httpAPI('GET', '/reset'))
     if (!res || res === 'error') showWriteError()
+  }
+
+  // ── manual (file) updates ───────────────────────────────────────────────
+  // CI names each image after its build (<buildenv>.bin), so a file named for
+  // another build is most likely meant for different hardware.
+  let fileCheck = $derived(checkFirmwareFile(firmwareFile?.name, buildenv))
+  // The "install a non-matching build?" dialog is open.
+  let confirmMismatch = $state(false)
+
+  function chooseFirmwareFile(e) {
+    firmwareFile = e.currentTarget.files?.[0] ?? null
+    confirmMismatch = false
+  }
+
+  function requestUpload() {
+    if (!firmwareFile || uploading) return
+    if (fileCheck === 'mismatch') confirmMismatch = true
+    else uploadFirmware()
+  }
+
+  function confirmMismatchUpload() {
+    confirmMismatch = false
+    uploadFirmware()
   }
 
   async function uploadFirmware() {
@@ -349,18 +373,54 @@
       type="file"
       accept=".bin,.hex"
       aria-label={$_('config.firmware.choose_file')}
-      onchange={(e) => (firmwareFile = e.currentTarget.files?.[0] ?? null)}
+      onchange={chooseFirmwareFile}
       class="block w-full text-sm text-text-dim file:mr-3 file:rounded-lg file:border-0
              file:bg-surface-3 file:px-3 file:py-1.5 file:text-text"
     />
+    {#if fileCheck === 'mismatch'}
+      <div role="alert" class="mt-2 rounded-xl border border-error/40 bg-error/10 p-3 text-sm text-error">
+        {$_('config.firmware.build_mismatch', {
+          values: { file: firmwareFile?.name ?? '', build: buildenv },
+        })}
+      </div>
+    {:else if fileCheck === 'match'}
+      <p class="mt-2 text-xs text-success">
+        {$_('config.firmware.build_match', { values: { build: buildenv } })}
+      </p>
+    {/if}
     <div class="mt-2">
       <Button
         label={$_('config.firmware.install')}
+        variant={fileCheck === 'mismatch' ? 'danger' : 'primary'}
         disabled={!firmwareFile || uploading}
-        onclick={uploadFirmware}
+        onclick={requestUpload}
       />
     </div>
   </ConfigSection>
+
+  <!-- Last chance before flashing a file named for a different build. -->
+  <Modal visible={confirmMismatch} onclose={() => (confirmMismatch = false)}>
+    <h2 class="mb-2 text-base font-semibold text-error">
+      {$_('config.firmware.mismatch_confirm_title')}
+    </h2>
+    <p class="mb-4 text-sm text-text-dim">
+      {$_('config.firmware.mismatch_confirm_body', {
+        values: { file: firmwareFile?.name ?? '', build: buildenv },
+      })}
+    </p>
+    <div class="flex gap-2">
+      <Button
+        label={$_('config.firmware.mismatch_confirm_yes')}
+        variant="danger"
+        onclick={confirmMismatchUpload}
+      />
+      <Button
+        label={$_('config.firmware.install_confirm_no')}
+        variant="ghost"
+        onclick={() => (confirmMismatch = false)}
+      />
+    </div>
+  </Modal>
 
   <ConfigSection title={$_('config.firmware.backup')}>
     <FormField label={$_('config.firmware.backup_export')} description={$_('config.firmware.backup_desc')}>

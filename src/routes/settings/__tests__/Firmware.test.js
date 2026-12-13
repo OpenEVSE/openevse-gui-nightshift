@@ -321,4 +321,57 @@ describe('Firmware page', () => {
     expect(init.body).not.toBeInstanceOf(FormData)
     expect(init.headers['Content-Type']).toBe('application/octet-stream')
   })
+
+  describe('manual file vs the running build', () => {
+    const uploads = () => global.fetch.mock.calls.filter(([u]) => u.endsWith('/update'))
+
+    async function choose(utils, name) {
+      const file = new File([new Uint8Array([1, 2, 3])], name)
+      await fireEvent.change(utils.getByLabelText('config.firmware.choose_file'), {
+        target: { files: [file] },
+      })
+      return utils.getByText('config.firmware.install').closest('button')
+    }
+
+    beforeEach(() => {
+      global.fetch = vi.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve([]) }))
+      config_store.set({ firmware: '7.1.3', version: 'v5.1.2', buildenv: 'openevse_wifi_v1' })
+    })
+
+    it('uploads a matching file straight away, with no warning', async () => {
+      const utils = render(Firmware)
+      const install = await choose(utils, 'openevse_wifi_v1.bin')
+      expect(utils.getByText('config.firmware.build_match')).toBeInTheDocument()
+      expect(utils.queryByText('config.firmware.build_mismatch')).toBeNull()
+      expect(install.className).not.toContain('bg-error')
+      await fireEvent.click(install)
+      await vi.waitFor(() => expect(uploads()).toHaveLength(1))
+      expect(utils.queryByText('config.firmware.mismatch_confirm_title')).toBeNull()
+    })
+
+    it('warns and turns Install red for a file named for another build', async () => {
+      const utils = render(Firmware)
+      const install = await choose(utils, 'openevse_wifi_v1_16mb.bin')
+      expect(utils.getByText('config.firmware.build_mismatch')).toBeInTheDocument()
+      expect(install.className).toContain('bg-error')
+    })
+
+    it('asks before installing a mismatched file; Cancel sends nothing', async () => {
+      const utils = render(Firmware)
+      const install = await choose(utils, 'openevse_wifi_tft_v1.bin')
+      await fireEvent.click(install)
+      expect(utils.getByText('config.firmware.mismatch_confirm_title')).toBeInTheDocument()
+      await fireEvent.click(utils.getByText('config.firmware.install_confirm_no'))
+      expect(utils.queryByText('config.firmware.mismatch_confirm_title')).toBeNull()
+      expect(uploads()).toHaveLength(0)
+    })
+
+    it('installs a mismatched file once the user confirms', async () => {
+      const utils = render(Firmware)
+      const install = await choose(utils, 'firmware.bin')
+      await fireEvent.click(install)
+      await fireEvent.click(utils.getByText('config.firmware.mismatch_confirm_yes'))
+      await vi.waitFor(() => expect(uploads()).toHaveLength(1))
+    })
+  })
 })

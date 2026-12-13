@@ -874,7 +874,12 @@
       "install_confirm_no": "Cancelar",
       "ota_starting": "Iniciando actualización — la estación está descargando la versión…",
       "ota_retry": "Reintentar",
-      "ota_close": "Cerrar"
+      "ota_close": "Cerrar",
+      "build_match": "Coincide con la compilación de esta estación ({build}).",
+      "build_mismatch": "{file} no coincide con la compilación que ejecuta esta estación ({build}.bin). Es posible que el hardware (pantalla, comunicaciones, LED, etc.) no funcione como se espera.",
+      "mismatch_confirm_title": "¿Instalar una compilación diferente?",
+      "mismatch_confirm_body": "{file} no coincide con la compilación que ejecuta esta estación ({build}.bin). Después de la actualización, es posible que el hardware (pantalla, comunicaciones, LED, etc.) no funcione como se espera. ¿Seguro que quieres instalarla?",
+      "mismatch_confirm_yes": "Instalar de todos modos"
     },
     "support": {
       "knowledge_base": "Base de conocimientos",
