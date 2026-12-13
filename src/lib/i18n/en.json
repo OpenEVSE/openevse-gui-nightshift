@@ -879,7 +879,8 @@
       "build_mismatch": "{file} does not match the build this station is running ({build}.bin). The hardware (display, communications, LEDs, etc.) may not operate as expected.",
       "mismatch_confirm_title": "Install a different build?",
       "mismatch_confirm_body": "{file} does not match the build this station is running ({build}.bin). After the update the hardware (display, communications, LEDs, etc.) may not operate as expected. Are you sure you want to install it?",
-      "mismatch_confirm_yes": "Install anyway"
+      "mismatch_confirm_yes": "Install anyway",
+      "support_file": "{file} is not firmware. It is a support file (bootloader, partition table or OTA data) that is only written with a USB programmer, so it cannot be installed here. Choose {build}.bin instead."
     },
     "support": {
       "knowledge_base": "Knowledge base",

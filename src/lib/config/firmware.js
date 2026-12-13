@@ -58,7 +58,15 @@ export function buildFromFilename(filename) {
 }
 
 /**
+ * Files that ship alongside the app image (in a CI artifact, or a build
+ * folder) but are not firmware: they are flashed with esptool at fixed
+ * offsets, never through /update.
+ */
+const SUPPORT_FILES = new Set(['bootloader', 'partitions', 'ota_data_initial', 'boot_app0'])
+
+/**
  * Compare a manually chosen firmware file against the running build.
+ *   'support'  — a bootloader/partition-table/OTA-data file, never firmware
  *   'match'    — the file is named for this device's buildenv
  *   'mismatch' — it is named for something else (another board, or the
  *                generic `firmware.bin` of a local build)
@@ -66,8 +74,11 @@ export function buildFromFilename(filename) {
  *                its buildenv
  */
 export function checkFirmwareFile(filename, buildenv) {
-  if (!filename || !buildenv) return 'unknown'
-  return buildFromFilename(filename) === buildenv ? 'match' : 'mismatch'
+  if (!filename) return 'unknown'
+  const build = buildFromFilename(filename)
+  if (SUPPORT_FILES.has(build.toLowerCase())) return 'support'
+  if (!buildenv) return 'unknown'
+  return build === buildenv ? 'match' : 'mismatch'
 }
 
 /** True only when `latestName` is a strictly newer parseable version. */

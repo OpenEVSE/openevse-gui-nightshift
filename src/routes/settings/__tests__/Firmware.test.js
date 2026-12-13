@@ -366,6 +366,17 @@ describe('Firmware page', () => {
       expect(uploads()).toHaveLength(0)
     })
 
+    it('refuses a bootloader/partitions file outright', async () => {
+      const utils = render(Firmware)
+      const install = await choose(utils, 'partitions.bin')
+      expect(utils.getByText('config.firmware.support_file')).toBeInTheDocument()
+      expect(utils.queryByText('config.firmware.build_mismatch')).toBeNull()
+      expect(install.disabled).toBe(true)
+      await fireEvent.click(install)
+      expect(utils.queryByText('config.firmware.mismatch_confirm_title')).toBeNull()
+      expect(uploads()).toHaveLength(0)
+    })
+
     it('installs a mismatched file once the user confirms', async () => {
       const utils = render(Firmware)
       const install = await choose(utils, 'firmware.bin')

@@ -879,7 +879,8 @@
       "build_mismatch": "A(z) {file} nem egyezik a töltőállomáson futó builddel ({build}.bin). Előfordulhat, hogy a hardver (kijelző, kommunikáció, LED-ek stb.) nem a várt módon működik.",
       "mismatch_confirm_title": "Eltérő buildet telepít?",
       "mismatch_confirm_body": "A(z) {file} nem egyezik a töltőállomáson futó builddel ({build}.bin). A frissítés után előfordulhat, hogy a hardver (kijelző, kommunikáció, LED-ek stb.) nem a várt módon működik. Biztosan telepíti?",
-      "mismatch_confirm_yes": "Telepítés mégis"
+      "mismatch_confirm_yes": "Telepítés mégis",
+      "support_file": "A(z) {file} nem firmware, hanem kiegészítő fájl (rendszerbetöltő, partíciós tábla vagy OTA-adatok), amelyet csak USB-programozóval lehet felírni, ezért itt nem telepíthető. Válassza helyette a(z) {build}.bin fájlt."
     },
     "support": {
       "knowledge_base": "Tudásbázis",

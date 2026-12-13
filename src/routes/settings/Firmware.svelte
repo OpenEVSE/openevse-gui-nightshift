@@ -182,7 +182,7 @@
   }
 
   function requestUpload() {
-    if (!firmwareFile || uploading) return
+    if (!firmwareFile || uploading || fileCheck === 'support') return
     if (fileCheck === 'mismatch') confirmMismatch = true
     else uploadFirmware()
   }
@@ -377,7 +377,13 @@
       class="block w-full text-sm text-text-dim file:mr-3 file:rounded-lg file:border-0
              file:bg-surface-3 file:px-3 file:py-1.5 file:text-text"
     />
-    {#if fileCheck === 'mismatch'}
+    {#if fileCheck === 'support'}
+      <div role="alert" class="mt-2 rounded-xl border border-error/40 bg-error/10 p-3 text-sm text-error">
+        {$_('config.firmware.support_file', {
+          values: { file: firmwareFile?.name ?? '', build: buildenv || 'firmware' },
+        })}
+      </div>
+    {:else if fileCheck === 'mismatch'}
       <div role="alert" class="mt-2 rounded-xl border border-error/40 bg-error/10 p-3 text-sm text-error">
         {$_('config.firmware.build_mismatch', {
           values: { file: firmwareFile?.name ?? '', build: buildenv },
@@ -392,7 +398,7 @@
       <Button
         label={$_('config.firmware.install')}
         variant={fileCheck === 'mismatch' ? 'danger' : 'primary'}
-        disabled={!firmwareFile || uploading}
+        disabled={!firmwareFile || uploading || fileCheck === 'support'}
         onclick={requestUpload}
       />
     </div>

@@ -90,6 +90,14 @@ describe('checkFirmwareFile', () => {
     expect(checkFirmwareFile('openevse_wifi_tft_v1.bin', 'openevse_wifi_v1')).toBe('mismatch')
     expect(checkFirmwareFile('firmware.bin', 'openevse_wifi_v1')).toBe('mismatch')
   })
+  it('recognises the support files that are never firmware', () => {
+    for (const name of ['bootloader.bin', 'partitions.bin', 'ota_data_initial.bin',
+      'boot_app0.bin', 'Partitions (1).bin', 'C:\\fakepath\\bootloader.bin']) {
+      expect(checkFirmwareFile(name, 'openevse_wifi_v1')).toBe('support')
+    }
+    // Even when the device reports no buildenv to compare against.
+    expect(checkFirmwareFile('bootloader.bin', '')).toBe('support')
+  })
   it('is unknown with no file or no reported buildenv', () => {
     expect(checkFirmwareFile('', 'openevse_wifi_v1')).toBe('unknown')
     expect(checkFirmwareFile('openevse_wifi_v1.bin', '')).toBe('unknown')

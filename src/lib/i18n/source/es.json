@@ -879,7 +879,8 @@
       "build_mismatch": "{file} no coincide con la compilación que ejecuta esta estación ({build}.bin). Es posible que el hardware (pantalla, comunicaciones, LED, etc.) no funcione como se espera.",
       "mismatch_confirm_title": "¿Instalar una compilación diferente?",
       "mismatch_confirm_body": "{file} no coincide con la compilación que ejecuta esta estación ({build}.bin). Después de la actualización, es posible que el hardware (pantalla, comunicaciones, LED, etc.) no funcione como se espera. ¿Seguro que quieres instalarla?",
-      "mismatch_confirm_yes": "Instalar de todos modos"
+      "mismatch_confirm_yes": "Instalar de todos modos",
+      "support_file": "{file} no es firmware. Es un archivo auxiliar (cargador de arranque, tabla de particiones o datos OTA) que solo se escribe con un programador USB, por lo que no se puede instalar aquí. Elige {build}.bin en su lugar."
     },
     "support": {
       "knowledge_base": "Base de conocimientos",
