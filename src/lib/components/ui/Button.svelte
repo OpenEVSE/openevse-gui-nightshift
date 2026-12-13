@@ -11,6 +11,7 @@
   const variants = {
     primary: 'bg-accent text-surface',
     ghost: 'bg-transparent text-text border border-border',
+    danger: 'bg-error text-white',
   }
 </script>
 

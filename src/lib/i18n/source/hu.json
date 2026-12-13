@@ -833,7 +833,7 @@
       "gateway": "WiFi átjáró firmware",
       "gui": "Webes felület",
       "update": "Firmware frissítés",
-      "update_desc": "Töltse fel a .bin vagy .hex firmware fájlt a WiFi átjáró frissítéséhez.",
+      "update_desc": "Töltse fel a .bin firmware fájlt a WiFi átjáró frissítéséhez.",
       "choose_file": "Firmware fájl kiválasztása",
       "install": "Firmware telepítése",
       "ota_title": "Firmware-frissítés",
@@ -874,7 +874,13 @@
       "install_confirm_no": "Mégse",
       "ota_starting": "Frissítés indítása — a töltőállomás letölti a verziót…",
       "ota_retry": "Újra",
-      "ota_close": "Bezárás"
+      "ota_close": "Bezárás",
+      "build_match": "Egyezik a töltőállomáson futó builddel ({build}).",
+      "build_mismatch": "A(z) {file} nem egyezik a töltőállomáson futó builddel ({build}.bin). Előfordulhat, hogy a hardver (kijelző, kommunikáció, LED-ek stb.) nem a várt módon működik.",
+      "mismatch_confirm_title": "Eltérő buildet telepít?",
+      "mismatch_confirm_body": "A(z) {file} nem egyezik a töltőállomáson futó builddel ({build}.bin). A frissítés után előfordulhat, hogy a hardver (kijelző, kommunikáció, LED-ek stb.) nem a várt módon működik. Biztosan telepíti?",
+      "mismatch_confirm_yes": "Telepítés mégis",
+      "support_file": "A(z) {file} nem firmware, hanem kiegészítő fájl (rendszerbetöltő, partíciós tábla vagy OTA-adatok), amelyet csak USB-programozóval lehet felírni, ezért itt nem telepíthető. Válassza helyette a(z) {build}.bin fájlt."
     },
     "support": {
       "knowledge_base": "Tudásbázis",

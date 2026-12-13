@@ -833,7 +833,7 @@
       "gateway": "WiFi gateway firmware",
       "gui": "Web UI",
       "update": "Firmware update",
-      "update_desc": "Upload a .bin or .hex firmware file to update the WiFi gateway.",
+      "update_desc": "Upload a .bin firmware file to update the WiFi gateway.",
       "choose_file": "Choose firmware file",
       "install": "Install firmware",
       "ota_title": "Firmware update",
@@ -874,7 +874,13 @@
       "install_confirm_no": "Cancel",
       "ota_starting": "Starting update — the station is downloading the build…",
       "ota_retry": "Try again",
-      "ota_close": "Close"
+      "ota_close": "Close",
+      "build_match": "Matches this station's build ({build}).",
+      "build_mismatch": "{file} does not match the build this station is running ({build}.bin). The hardware (display, communications, LEDs, etc.) may not operate as expected.",
+      "mismatch_confirm_title": "Install a different build?",
+      "mismatch_confirm_body": "{file} does not match the build this station is running ({build}.bin). After the update the hardware (display, communications, LEDs, etc.) may not operate as expected. Are you sure you want to install it?",
+      "mismatch_confirm_yes": "Install anyway",
+      "support_file": "{file} is not firmware. It is a support file (bootloader, partition table or OTA data) that is only written with a USB programmer, so it cannot be installed here. Choose {build}.bin instead."
     },
     "support": {
       "knowledge_base": "Knowledge base",
